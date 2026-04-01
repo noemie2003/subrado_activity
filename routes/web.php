@@ -1,15 +1,28 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Application;
+use Inertia\Inertia;
+
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\InventoryController;
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
+
+// ✅ Landing Page (FIXED AUTH ERROR)
 Route::get('/', function () {
+    if (Auth::check()) {
+        return redirect()->route('dashboard');
+    }
+
     return Inertia::render('Welcome', [
         'canLogin'       => Route::has('login'),
         'canRegister'    => Route::has('register'),
@@ -18,28 +31,39 @@ Route::get('/', function () {
     ]);
 });
 
+// ✅ Protected Routes
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    // Dashboard
-    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    // Dashboard (invokable controller)
+    Route::get('/dashboard', DashboardController::class)
+        ->name('dashboard');
 
-    // Public API Docs page
-    Route::get('/api-docs', fn() => Inertia::render('ApiDocs'))->name('api-docs');
+    // API Docs
+    Route::get('/api-docs', function () {
+        return Inertia::render('ApiDocs');
+    })->name('api-docs');
 
-    // Profile (Breeze)
-    Route::get('/profile',    [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // Profile Routes
+    Route::controller(ProfileController::class)->group(function () {
+        Route::get('/profile', 'edit')->name('profile.edit');
+        Route::patch('/profile', 'update')->name('profile.update');
+        Route::delete('/profile', 'destroy')->name('profile.destroy');
+    });
 
     // Suppliers CRUD
-    Route::resource('suppliers', SupplierController::class);
+    Route::resource('/suppliers', SupplierController::class);
 
     // Products CRUD
-    Route::resource('products', ProductController::class);
+    Route::resource('/products', ProductController::class);
 
-    // Inventories CRUD (no create — auto-created with product)
-    Route::resource('inventories', InventoryController::class)
-        ->only(['index', 'edit', 'update', 'destroy']);
+    // Inventories CRUD (no create/store)
+    Route::resource('/inventories', InventoryController::class)
+        ->only(['index', 'show', 'edit', 'update', 'destroy']);
+
+    // Restock inventory
+    Route::post('/inventories/{inventory}/restock', [InventoryController::class, 'restock'])
+        ->name('inventories.restock');
 });
 
-require __DIR__.'/auth.php';
+// Auth routes (Laravel Breeze / Jetstream)
+require __DIR__ . '/auth.php';

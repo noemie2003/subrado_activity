@@ -90,10 +90,10 @@ function destroy(id) {
         </div>
 
         <div class="card overflow-hidden">
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200">
+            <table class="w-full text-sm border-collapse">
+                <thead class="bg-slate-100 border-b border-slate-200">
                     <tr>
-                        <th class="px-5 py-3 text-left font-medium text-gray-500">Product</th>
+                        <th class="px-5 py-3 text-left font-semibold text-slate-600 uppercase tracking-wider">Product</th>
                         <th class="px-5 py-3 text-left font-medium text-gray-500">SKU</th>
                         <th class="px-5 py-3 text-left font-medium text-gray-500">Supplier</th>
                         <th class="px-5 py-3 text-left font-medium text-gray-500">Category</th>
@@ -104,15 +104,15 @@ function destroy(id) {
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     <tr v-for="p in products.data" :key="p.id" class="hover:bg-gray-50 transition-colors animate-fade-in">
-                        <td class="px-5 py-3 font-medium text-gray-900">{{ p.name }}</td>
+                        <td class="px-5 py-3 font-medium text-slate-900">{{ p.name }}</td>
                         <td class="px-5 py-3 font-mono text-xs text-gray-500">{{ p.sku }}</td>
-                        <td class="px-5 py-3 text-gray-600">
-                            <Link :href="`/suppliers/${p.supplier?.id}`" class="hover:text-brand-600">
+                        <td class="px-5 py-3 text-slate-700">
+                            <Link :href="`/suppliers/${p.supplier?.id}`" class="hover:text-brand-300">
                                 {{ p.supplier?.name }}
                             </Link>
                         </td>
-                        <td class="px-5 py-3 text-gray-600">{{ p.category }}</td>
-                        <td class="px-5 py-3 text-gray-700 font-medium">${{ Number(p.price).toFixed(2) }}</td>
+                        <td class="px-5 py-3 text-slate-700">{{ p.category }}</td>
+                        <td class="px-5 py-3 text-slate-800 font-semibold">₱{{ Number(p.price).toFixed(2) }}</td>
                         <td class="px-5 py-3">
                             <span :class="p.inventory?.low_stock ? 'badge-low' : 'badge-ok'">
                                 {{ p.inventory?.quantity ?? 0 }}
@@ -142,5 +142,7 @@ function destroy(id) {
         </div>
 
         <Pagination :links="products.links" class="mt-5" />
+
+        <p class="text-xs text-gray-500 mt-2">Showing page {{ products.current_page }} of {{ products.last_page }}, {{ products.total }} total products</p>
     </AppLayout>
 </template>

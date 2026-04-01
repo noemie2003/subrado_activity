@@ -58,6 +58,7 @@ function destroy(id) {
                         </td>
                         <td class="px-5 py-3 text-right">
                             <div class="flex items-center justify-end gap-2">
+                                <Link :href="`/inventories/${inv.id}`"      class="btn-secondary text-xs px-3 py-1.5">View</Link>
                                 <Link :href="`/inventories/${inv.id}/edit`" class="btn-secondary text-xs px-3 py-1.5">Adjust</Link>
                                 <button @click="destroy(inv.id)"           class="btn-danger   text-xs px-3 py-1.5">Delete</button>
                             </div>

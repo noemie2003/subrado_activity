@@ -22,14 +22,14 @@ const icons = {
 </script>
 
 <template>
-    <div class="min-h-screen flex">
+    <div class="min-h-screen flex bg-slate-100">
 
         <!-- Sidebar -->
-        <aside class="hidden md:flex flex-col w-64 bg-brand-900 text-white shrink-0">
+        <aside class="hidden md:flex flex-col w-72 bg-gradient-to-b from-brand-950 to-brand-900 text-white shrink-0 shadow-2xl ring-1 ring-white/10">
             <!-- Logo -->
-            <div class="flex items-center gap-3 px-6 py-5 border-b border-white/10">
-                <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center font-bold text-sm">IO</div>
-                <span class="font-semibold tracking-tight">InventoryOS</span>
+            <div class="flex items-center gap-3 px-6 py-6 border-b border-white/10">
+                <div class="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center font-bold text-base shadow-lg ring-1 ring-white/20">IO</div>
+                <span class="text-lg font-semibold tracking-tight">InventoryOS</span>
             </div>
 
             <!-- Nav -->
@@ -63,10 +63,13 @@ const icons = {
         <div class="flex-1 flex flex-col min-w-0">
 
             <!-- Top bar -->
-            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0">
-                <h1 class="text-lg font-semibold text-gray-900">
-                    <slot name="title">Dashboard</slot>
-                </h1>
+            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shrink-0 shadow-sm">
+                <div>
+                    <h1 class="text-xl font-semibold text-slate-900">
+                        <slot name="title">Dashboard</slot>
+                    </h1>
+                    <p class="text-xs text-gray-500">Inventory management at a glance</p>
+                </div>
                 <div class="flex items-center gap-3">
                     <slot name="actions" />
                 </div>

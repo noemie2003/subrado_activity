@@ -28,7 +28,7 @@ function handleImageError() {
 
 <template>
     <Head title="Welcome" />
-    <div class="bg-gray-50 text-black/50 dark:bg-black dark:text-white/50">
+        <div class="bg-gradient-to-br from-slate-50 via-white to-gray-50 text-slate-900/90 shadow-inner">
         <img
             id="background"
             class="absolute -left-20 top-0 max-w-[877px]"
@@ -43,9 +43,9 @@ function handleImageError() {
                 >
                     <div class="flex lg:col-start-2 lg:justify-center">
                         <svg
-                            class="h-12 w-auto text-white lg:h-16 lg:text-[#FF2D20]"
+                            class="h-10 w-auto text-slate-900 shadow-lg drop-shadow-lg lg:h-12"
                             viewBox="0 0 62 65"
-                            fill="none"
+                            fill="currentColor"
                             xmlns="http://www.w3.org/2000/svg"
                         >
                             <path

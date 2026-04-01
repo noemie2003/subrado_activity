@@ -17,7 +17,11 @@ class DashboardController extends Controller
                 'suppliers'   => Supplier::count(),
                 'products'    => Product::count(),
                 'inventories' => Inventory::count(),
-                'lowStock'    => Inventory::whereColumn('quantity', '<=', 'reorder_level')->count(),
+
+                // ✅ safer low stock logic
+                'lowStock' => Inventory::whereColumn('quantity', '<=', 'reorder_level')
+                                        ->whereNotNull('reorder_level')
+                                        ->count(),
             ],
         ]);
     }

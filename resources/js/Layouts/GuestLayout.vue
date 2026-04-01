@@ -4,17 +4,17 @@ import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
-    <div
-        class="flex min-h-screen flex-col items-center bg-gray-100 pt-6 sm:justify-center sm:pt-0"
+        <div
+        class="min-h-screen flex flex-col justify-center bg-gradient-to-br from-slate-50 to-gray-50 px-4 py-12 sm:px-6 lg:px-8"
     >
         <div>
             <Link href="/">
-                <ApplicationLogo class="h-20 w-20 fill-current text-gray-500" />
+                <ApplicationLogo class="h-12 w-auto fill-slate-800 drop-shadow-md" />
             </Link>
         </div>
 
         <div
-            class="mt-6 w-full overflow-hidden bg-white px-6 py-4 shadow-md sm:max-w-md sm:rounded-lg"
+            class="mt-8 w-full max-w-md mx-auto overflow-hidden bg-white/80 backdrop-blur-sm border border-slate-200/50 shadow-xl rounded-2xl"
         >
             <slot />
         </div>

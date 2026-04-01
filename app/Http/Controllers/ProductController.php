@@ -21,11 +21,20 @@ class ProductController extends Controller
                       ->orWhere('sku', 'like', "%{$search}%");
                 });
             })
-            ->when($request->category, function ($query, $category) {
-                $query->where('category', $category);
-            })
+            ->when($request->category, fn($q, $category) => $q->where('category', $category))
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->through(function ($product) {
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'sku' => $product->sku,
+                    'category' => $product->category,
+
+                    'supplier' => $product->supplier?->name,
+                    'quantity' => $product->inventory?->quantity ?? 0,
+                ];
+            });
 
         return Inertia::render('Products/Index', [
             'products' => $products,
@@ -35,24 +44,20 @@ class ProductController extends Controller
 
     public function create(): Response
     {
-        $suppliers = Supplier::active()->select('id', 'name')->get();
-
         return Inertia::render('Products/Create', [
-            'suppliers' => $suppliers,
+            'suppliers' => Supplier::active()->select('id', 'name')->get(),
         ]);
     }
 
     public function store(StoreProductRequest $request)
     {
-        $validated = $request->validated();
+        $product = Product::create($request->validated());
 
-        $product = Product::create($validated);
-
-        // Auto-create an empty inventory record
+        // ✅ Auto inventory
         $product->inventory()->create([
-            'quantity'      => 0,
+            'quantity' => 0,
             'reorder_level' => 10,
-            'location'      => 'Unassigned',
+            'location' => 'Unassigned',
         ]);
 
         return redirect()->route('products.index')
@@ -61,28 +66,22 @@ class ProductController extends Controller
 
     public function show(Product $product): Response
     {
-        $product->load(['supplier', 'inventory']);
-
         return Inertia::render('Products/Show', [
-            'product' => $product,
+            'product' => $product->load(['supplier', 'inventory']),
         ]);
     }
 
     public function edit(Product $product): Response
     {
-        $suppliers = Supplier::active()->select('id', 'name')->get();
-
         return Inertia::render('Products/Edit', [
-            'product'   => $product->load('supplier'),
-            'suppliers' => $suppliers,
+            'product' => $product->load('supplier'),
+            'suppliers' => Supplier::active()->select('id', 'name')->get(),
         ]);
     }
 
     public function update(UpdateProductRequest $request, Product $product)
     {
-        $validated = $request->validated();
-
-        $product->update($validated);
+        $product->update($request->validated());
 
         return redirect()->route('products.index')
             ->with('success', 'Product updated successfully.');
@@ -90,6 +89,9 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
+        // ✅ also delete inventory (important)
+        $product->inventory()?->delete();
+
         $product->delete();
 
         return redirect()->route('products.index')
